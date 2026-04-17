@@ -1,0 +1,4 @@
+algo-sensei/
+__pycache__/
+*.pyc
+.env
