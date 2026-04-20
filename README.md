@@ -84,6 +84,13 @@
 - [ ] #300 Longest Increasing Subsequence
 - [ ] #416 Partition Equal Subset Sum
 
+## Intervals
+- [ ] #57 Insert Interval
+- [ ] #56 Merge Intervals
+- [ ] #435 Non-overlapping Intervals
+- [ ] #252 Meeting Rooms (Premium)
+- [ ] #253 Meeting Rooms II (Premium)
+
 ## Heap
 - [ ] #703 Kth Largest Element in Stream
 - [ ] #1046 Last Stone Weight
