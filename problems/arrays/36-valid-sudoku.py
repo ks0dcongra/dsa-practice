@@ -45,35 +45,57 @@ from typing import List
 
 class Solution:
     def isValidSudoku(self, board: List[List[str]]) -> bool:
+        # 最佳解 O(81) = O(1)
+        from collections import defaultdict
+        rows = defaultdict(set)
+        cols = defaultdict(set)
+        boxes = defaultdict(set)
+
         for r in range(9):
-            row_nums = []
             for c in range(9):
                 val = board[r][c]
-                if val != ".":
-                    row_nums.append(val)
-            if len(row_nums) != len(set(row_nums)):  # ← 這裡
-                return False
-    
-        for c in range(9):
-            col_nums = []
-            for r in range(9):
-                val = board[r][c]
-                if val != ".":
-                    col_nums.append(val)
-            if len(col_nums) != len(set(col_nums)):  # ← 這裡
-                return False
-            
-        for box_r in range(0, 9, 3):
-            for box_c in range(0, 9, 3):
-                box_nums = []
-                for r in range(box_r, box_r+3):   # r 對應 box_r
-                    for c in range(box_c, box_c+3): # c 對應 box_c
-                        val = board[r][c]
-                        if val != ".":
-                            box_nums.append(val)
-                if len(box_nums) != len(set(box_nums)):
+                if val == ".":
+                    continue
+                box_key = (r // 3, c // 3)
+                if val in rows[r] or val in cols[c] or val in boxes[box_key]:
                     return False
-        return True;
+                rows[r].add(val)
+                cols[c].add(val)
+                boxes[box_key].add(val)
+
+        return True
+
+    # def isValidSudoku_brute(self, board: List[List[str]]) -> bool:
+        # 暴力解
+        # for r in range(9):
+        #     row_nums = []
+        #     for c in range(9):
+        #         val = board[r][c]
+        #         if val != ".":
+        #             row_nums.append(val)
+        #     if len(row_nums) != len(set(row_nums)):  # ← 這裡
+        #         return False
+    
+        # for c in range(9):
+        #     col_nums = []
+        #     for r in range(9):
+        #         val = board[r][c]
+        #         if val != ".":
+        #             col_nums.append(val)
+        #     if len(col_nums) != len(set(col_nums)):  # ← 這裡
+        #         return False
+            
+        # for box_r in range(0, 9, 3):
+        #     for box_c in range(0, 9, 3):
+        #         box_nums = []
+        #         for r in range(box_r, box_r+3):   # r 對應 box_r
+        #             for c in range(box_c, box_c+3): # c 對應 box_c
+        #                 val = board[r][c]
+        #                 if val != ".":
+        #                     box_nums.append(val)
+        #         if len(box_nums) != len(set(box_nums)):
+        #             return False
+        # return True;
 # Tests
 if __name__ == "__main__":
     s = Solution()
