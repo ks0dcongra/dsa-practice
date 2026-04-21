@@ -33,17 +33,22 @@ class Solution:
     def search(self, nums: List[int], target: int) -> int:
         s = 0
         l = len(nums) - 1
-        for i in range(len(nums)):
-            mid = nums[l] - nums[s] + 1
+        while s <= l:
+            mid = (s + l) // 2
             if nums[mid] == target:
                 return mid
-            elif nums[mid] > target:
-                l = mid -1
+            # 判斷左半是否有序？
+            if nums[s] <= nums[mid]:
+                # 左半有序，判斷 target 在不在左半範圍內
+                if nums[s] <= target < nums[mid]:
+                    l = mid - 1  # 往左
+                else:
+                    s = mid + 1  # 往右
             else:
-                s = mid + 1
-                           
+                # 右半有序，判斷 target 在不在右半範圍內
+                # 你來填這段
 
-
+        return -1
 
 # Tests
 if __name__ == "__main__":
